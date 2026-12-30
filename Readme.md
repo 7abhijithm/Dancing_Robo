@@ -172,6 +172,17 @@ If you already have the merged `.bin` firmware file (`Dancing_Robo.ino.merged.bi
 python -m esptool --chip esp32 --port COM3 --baud 460800 write_flash 0x0 Dancing_Robo.ino.merged.bin
 ```
 
+## Troubleshooting
+
+| Symptom | First check |
+| --- | --- |
+| The face animates but the robot stays idle | Compare the microphone readings in a quiet room and during music. Check the start threshold against both ranges. |
+| The robot keeps dancing after the music stops | Check the stop threshold against the room’s background sound. Keep it below the start threshold so small fluctuations do not restart the routine. |
+| A foot points the wrong way at rest | Revisit servo calibration and check the horn alignment before testing a full routine. |
+| The display stays blank | Compare the SDA and SCL connections with the wiring table and check the display address used by the sketch. |
+
+When reporting a problem, include the board model, firmware version, what you expected and what happened. A short clip showing the face and both feet helps distinguish a sound trigger issue from a movement issue.
+
 ## 📄 License
 
 This project is open-source and available under the [MIT License](LICENSE).
